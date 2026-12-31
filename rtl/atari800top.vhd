@@ -343,7 +343,7 @@ JOY4_Y <= JOY4Y when paddle_4(0) = '1' else X"80" when (paddle_4(2) = '0' or JOY
 
 -- PS2 to pokey
 keyboard_map1 : entity work.ps2_to_atari800
-generic map (ps2_enable => 0, direct_enable => 1)
+generic map (ps2_enable => 0, direct_enable => 1, cursor_keys => 1)
 PORT MAP
 ( 
 	CLK => clk,
@@ -352,6 +352,7 @@ PORT MAP
 	INPUT => x"000"&"000"&ps2_key(9)&"000"&ps2_key(8)&x"0"&ps2_key(7 downto 0),
 	INPUT2 => JOY(13 downto 9),
 	SPACE_FORCE => space_tmp,
+	ATARI_KEYBOARD_OUT => open,
 
 	KEYBOARD_SCAN => KEYBOARD_SCAN,
 	KEYBOARD_RESPONSE => KEYBOARD_RESPONSE,

@@ -93,6 +93,11 @@ SIGNAL JOY   :  STD_LOGIC_VECTOR(20 DOWNTO 0);
 SIGNAL KEYBOARD_RESPONSE :  STD_LOGIC_VECTOR(1 DOWNTO 0);
 SIGNAL KEYBOARD_SCAN :  STD_LOGIC_VECTOR(5 DOWNTO 0);
 signal controller_select : std_logic_vector(1 downto 0);
+signal FIRE2 : std_logic_vector(3 downto 0);
+signal KEYPAD1 : std_logic_vector(15 downto 0);
+signal KEYPAD2 : std_logic_vector(15 downto 0);
+signal KEYPAD3 : std_logic_vector(15 downto 0);
+signal KEYPAD4 : std_logic_vector(15 downto 0);
 
 signal SDRAM_REQUEST : std_logic;
 signal SDRAM_REQUEST_COMPLETE : std_logic;
@@ -119,6 +124,13 @@ BEGIN
 
 JOY <= JOY1 or JOY2 or JOY3 or JOY4;
 
+FIRE2 <= JOY4(5)&JOY3(5)&JOY2(5)&JOY1(5);
+-- 1 2 3 start 4 5 6 pause 7 8 9 reset * 0 #
+KEYPAD1 <= JOY1(12)&JOY1(13)&JOY1(14)&JOY1(8)&JOY1(15)&JOY1(16)&JOY1(17)&JOY1(9)&JOY1(18)&JOY1(19)&JOY1(20)&JOY1(10)&JOY1(6)&JOY1(11)&JOY1(7)&'0';
+KEYPAD2 <= JOY2(12)&JOY2(13)&JOY2(14)&JOY2(8)&JOY2(15)&JOY2(16)&JOY2(17)&JOY2(9)&JOY2(18)&JOY2(19)&JOY2(20)&JOY2(10)&JOY2(6)&JOY2(11)&JOY2(7)&'0';
+KEYPAD3 <= JOY3(12)&JOY3(13)&JOY3(14)&JOY3(8)&JOY3(15)&JOY3(16)&JOY3(17)&JOY3(9)&JOY3(18)&JOY3(19)&JOY3(20)&JOY3(10)&JOY3(6)&JOY3(11)&JOY3(7)&'0';
+KEYPAD4 <= JOY4(12)&JOY4(13)&JOY4(14)&JOY4(8)&JOY4(15)&JOY4(16)&JOY4(17)&JOY4(9)&JOY4(18)&JOY4(19)&JOY4(20)&JOY4(10)&JOY4(6)&JOY4(11)&JOY4(7)&'0';
+
 -- PS2 to pokey
 keyboard_map1 : entity work.ps2_to_atari5200
 generic map (ps2_enable => 0, direct_enable => 1)
@@ -127,12 +139,13 @@ PORT MAP
 	CLK => clk,
 	RESET_N => reset_n,
 	INPUT => x"000"&"000"&ps2_key(9)&"000"&ps2_key(8)&x"0"&ps2_key(7 downto 0),
-	INPUT2 => JOY(13 downto 9),
+	INPUT2 => JOY(10 downto 9),
 
-	JOY1 => JOY1,
-	JOY2 => JOY2,
-	JOY3 => JOY3,
-	JOY4 => JOY4,
+	FIRE2 => FIRE2,
+	KEYPAD1 => KEYPAD1,
+	KEYPAD2 => KEYPAD2,
+	KEYPAD3 => KEYPAD3,
+	KEYPAD4 => KEYPAD4,
 
 	CONTROLLER_SELECT => CONTROLLER_SELECT, -- selected stick keyboard/shift button
 	
