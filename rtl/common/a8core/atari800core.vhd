@@ -125,7 +125,6 @@ ENTITY atari800core IS
 		-- ANTIC lightpen
 		ANTIC_LIGHTPEN : IN std_logic;
 		ANTIC_REFRESH : out STD_LOGIC; -- 1 'original' cycle high when antic doing refresh cycle...
-		ANTIC_TURBO : out STD_LOGIC; -- if we are in high colour clock modes
 		ANTIC_RNMI_N : IN std_logic := '1';
 		
 		-----------------------
@@ -441,7 +440,6 @@ PORT MAP(CLK => CLK,
 		 HBLANK => open,
 		 VBLANK_OUT => VBLANK,
 		 refresh_out => ANTIC_REFRESH_CYCLE,
-		 turbo_out => ANTIC_TURBO,
 		 AN => ANTIC_AN,
 		 DATA_OUT => ANTIC_DO,
 		 dma_address_out => ANTIC_ADDR);
@@ -738,6 +736,7 @@ PORT MAP(CLK => CLK,
 CONSOL_IN <= '1'&CONSOL_OPTION&CONSOL_SELECT&CONSOL_START;
 		 	 
 gtia1 : entity work.gtia
+GENERIC MAP(PRIOR_EARLY => 1, PRIOR_HOLD => 1)
 PORT MAP(CLK => CLK,
 		 WR_EN => GTIA_WRITE_ENABLE,
 		 ANTIC_FETCH => ANTIC_FETCH, -- for first pmg fetch
@@ -769,7 +768,7 @@ PORT MAP(CLK => CLK,
 		 VBXE_OV_PALETTE => VBXE_OV_PALETTE,
 		 VBXE_OV_PIXEL => VBXE_OV_PIXEL,
 		 VBXE_OV_PIXEL_ACTIVE => VBXE_OV_PIXEL_ACTIVE,
-		 PALETTE_out => GTIA_PALETTE,
+		 VBXE_PALETTE_OUT => GTIA_PALETTE,
 		 VBXE_XCOLOR => VBXE_XCOLOR,
 		 GTIA_VSYNC => GTIA_VSYNC,
 		 GTIA_HPOS => GTIA_HPOS,
@@ -786,14 +785,14 @@ PORT MAP(CLK => CLK,
 		 CSYNC => VIDEO_CS,
 		 BLANK => VIDEO_BLANK,
 		 HBLANK => HBLANK,
-		 VBLANK => open,
 		 interlace_enable => interlace_enable,
 		 interlace => gtia_interlace,
 		 interlace_field => gtia_interlace_field,
 		 BURST => VIDEO_BURST,
 		 START_OF_FIELD => VIDEO_START_OF_FIELD,
 		 ODD_LINE => VIDEO_ODD_LINE,
-		 COLOUR_out => COLOUR,
+		 VBXE_COLOUR_OUT => COLOUR,
+		 GTIA_COLOUR_OUT => open,
 		 DATA_OUT => GTIA_DO);
 
 -- Both negated and non-negated works, but technically it should be negated (or?)

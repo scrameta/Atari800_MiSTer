@@ -8,11 +8,11 @@ set_global_assignment -name VHDL_FILE rtl/atari_xl_fpga_common/rtl/a8core/cpu_65
 set_global_assignment -name VHDL_FILE rtl/atari_xl_fpga_common/rtl/a8core/cpu_65xx_a.vhd
 set_global_assignment -name VHDL_FILE rtl/common/a8core/freezer_logic.vhd
 set_global_assignment -name VHDL_FILE rtl/common/a8core/address_decoder.vhdl
-set_global_assignment -name VHDL_FILE rtl/common/a8core/antic.vhdl
+set_global_assignment -name VHDL_FILE rtl/atari_xl_fpga_common/rtl/a8core/antic.vhdl
 set_global_assignment -name VHDL_FILE rtl/atari_xl_fpga_common/rtl/a8core/antic_counter.vhdl
 set_global_assignment -name VHDL_FILE rtl/atari_xl_fpga_common/rtl/a8core/antic_dma_clock.vhdl
 set_global_assignment -name VHDL_FILE rtl/atari_xl_fpga_common/rtl/a8core/enable_divider.vhdl
-set_global_assignment -name VHDL_FILE rtl/common/a8core/gtia.vhdl
+set_global_assignment -name VHDL_FILE rtl/atari_xl_fpga_common/rtl/a8core/gtia.vhdl
 set_global_assignment -name VHDL_FILE rtl/atari_xl_fpga_common/rtl/a8core/gtia_palette.vhdl
 set_global_assignment -name VHDL_FILE rtl/atari_xl_fpga_common/rtl/a8core/gtia_player.vhdl
 set_global_assignment -name VHDL_FILE rtl/atari_xl_fpga_common/rtl/a8core/gtia_priority_store.vhdl

@@ -387,6 +387,7 @@ PORT MAP(CLK => CLK,
 
 		 	 
 gtia1 : entity work.gtia
+GENERIC MAP(PRIOR_EARLY => 1, PRIOR_HOLD => 1)
 PORT MAP(CLK => CLK,
 		 WR_EN => GTIA_WRITE_ENABLE,
 		 ANTIC_FETCH => ANTIC_FETCH, -- for first pmg fetch
@@ -409,11 +410,10 @@ PORT MAP(CLK => CLK,
 		 CSYNC => VIDEO_CS,
 		 BLANK => VIDEO_BLANK,
 		 HBLANK => open,
-		 VBLANK => open,
 		 BURST => VIDEO_BURST,
 		 START_OF_FIELD => VIDEO_START_OF_FIELD,
 		 ODD_LINE => VIDEO_ODD_LINE,
-		 COLOUR_out => COLOUR,
+		 GTIA_COLOUR_OUT => COLOUR,
 		 DATA_OUT => GTIA_DO);
 
 	-- colour palette
