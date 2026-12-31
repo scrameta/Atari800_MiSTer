@@ -2,6 +2,9 @@
 
 ### This is the port of [Atari 800XL core by Mark Watson](http://www.64kib.com/redmine/projects/eclairexl)
 
+## Building
+The Atari core itself comes from [atari_xl_fpga_common](https://github.com/scrameta/atari_xl_fpga_common), a submodule in `rtl/atari_xl_fpga_common`. Clone with `git clone --recursive`, or run `git submodule update --init` in an existing clone, before opening the project in Quartus. What is still only for MiSTer is in `rtl/common` and `rtl`.
+
 ## Usage notes
 
 ### System ROMs (Atari800)

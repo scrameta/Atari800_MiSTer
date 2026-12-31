@@ -1,0 +1,3 @@
+[submodule "rtl/atari_xl_fpga_common"]
+	path = rtl/atari_xl_fpga_common
+	url = https://github.com/scrameta/atari_xl_fpga_common.git
